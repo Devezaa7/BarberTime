@@ -3,251 +3,323 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BarberTime - Sistema de agendamento online para barbearias modernas">
+  <meta name="author" content="Squad One">
   <title>Dashboard — BarberTime</title>
+  
+  <!-- Favicon -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💈</text></svg>">
   
+  <!-- Estilos -->
   <link rel="stylesheet" href="css/dashboard.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
   
-  <!-- SIDEBAR LATERAL -->
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-      <div class="logo-sidebar">
+  <!-- ==================== SIDEBAR LATERAL ==================== -->
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Menu lateral">
+    <header class="sidebar-header">
+      <div class="logo-sidebar" aria-hidden="true">
         <i class="fas fa-cut"></i>
       </div>
       <h2>BARBERTIME</h2>
       <p class="subtitle">Excelência em cada corte</p>
-    </div>
+    </header>
 
     <nav class="sidebar-nav">
-      <a href="#" class="nav-item active" data-section="appointments">
-        <i class="fas fa-calendar-check"></i>
+      <a href="#appointments" class="nav-item active" data-section="appointments" aria-label="Meus Agendamentos">
+        <i class="fas fa-calendar-check" aria-hidden="true"></i>
         <span>Meus Agendamentos</span>
       </a>
-      <a href="#" class="nav-item" data-section="new-appointment">
-        <i class="fas fa-plus-circle"></i>
+      <a href="#new-appointment" class="nav-item" data-section="new-appointment" aria-label="Novo Agendamento">
+        <i class="fas fa-plus-circle" aria-hidden="true"></i>
         <span>Novo Agendamento</span>
       </a>
-      <a href="#" class="nav-item" data-section="barbers">
-        <i class="fas fa-users"></i>
+      <a href="#barbers" class="nav-item" data-section="barbers" aria-label="Nossos Barbeiros">
+        <i class="fas fa-users" aria-hidden="true"></i>
         <span>Nossos Barbeiros</span>
       </a>
-      <a href="#" class="nav-item" data-section="about">
-        <i class="fas fa-info-circle"></i>
+      <a href="#about" class="nav-item" data-section="about" aria-label="Sobre Nós">
+        <i class="fas fa-info-circle" aria-hidden="true"></i>
         <span>Sobre Nós</span>
       </a>
-      <a href="#" class="nav-item" data-section="contact">
-        <i class="fas fa-phone"></i>
+      <a href="#contact" class="nav-item" data-section="contact" aria-label="Contato">
+        <i class="fas fa-phone" aria-hidden="true"></i>
         <span>Contato</span>
       </a>
     </nav>
 
-    <div class="sidebar-footer">
-      <div class="user-info">
-        <i class="fas fa-user-circle"></i>
+    <footer class="sidebar-footer">
+      <div class="user-info" role="contentinfo">
+        <i class="fas fa-user-circle" aria-hidden="true"></i>
         <div>
           <p class="user-name" id="user-name">Usuário</p>
           <p class="user-email" id="user-email">email@exemplo.com</p>
         </div>
       </div>
-      <button class="logout-btn" onclick="logout()">
-        <i class="fas fa-sign-out-alt"></i>
+      <button class="logout-btn" onclick="logout()" aria-label="Sair do sistema">
+        <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
         Sair
       </button>
-    </div>
+    </footer>
   </aside>
 
-  <!-- BOTÃO MENU MOBILE -->
-  <button class="mobile-menu-btn" id="mobile-menu-btn">
+  <!-- ==================== BOTÃO MENU MOBILE ==================== -->
+  <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menu" aria-expanded="false">
     <i class="fas fa-bars"></i>
   </button>
 
-  <!-- CONTEÚDO PRINCIPAL -->
-  <main class="main-content">
+  <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
+  <main class="main-content" role="main">
     
-    <!-- SEÇÃO: MEUS AGENDAMENTOS -->
-    <section id="appointments-section" class="content-section active">
-      <div class="section-header">
-        <h1><i class="fas fa-calendar-check"></i> Meus Agendamentos</h1>
+    <!-- ========== SEÇÃO: MEUS AGENDAMENTOS ========== -->
+    <section id="appointments-section" class="content-section active" aria-labelledby="appointments-title">
+      <header class="section-header">
+        <h1 id="appointments-title">
+          <i class="fas fa-calendar-check" aria-hidden="true"></i> 
+          Meus Agendamentos
+        </h1>
         <p>Gerencie seus horários agendados</p>
-      </div>
-      <div id="appointments-grid" class="appointments-grid"></div>
+      </header>
+      
+      <div id="appointments-grid" class="appointments-grid" role="list"></div>
     </section>
 
-    <!-- SEÇÃO: NOVO AGENDAMENTO -->
-    <section id="new-appointment-section" class="content-section">
-      <div class="section-header">
-        <h1><i class="fas fa-plus-circle"></i> Novo Agendamento</h1>
+    <!-- ========== SEÇÃO: NOVO AGENDAMENTO ========== -->
+    <section id="new-appointment-section" class="content-section" aria-labelledby="new-appointment-title">
+      <header class="section-header">
+        <h1 id="new-appointment-title">
+          <i class="fas fa-plus-circle" aria-hidden="true"></i> 
+          Novo Agendamento
+        </h1>
         <p>Agende seu próximo horário</p>
-      </div>
+      </header>
 
-      <div class="appointment-form-container">
-        <div class="form-card">
-          <label><i class="fas fa-calendar"></i> Data</label>
-          <input type="date" id="date" required>
+      <article class="appointment-form-container">
+        <form class="form-card" onsubmit="event.preventDefault(); createAppointment();" aria-label="Formulário de agendamento">
+          
+          <div class="form-group">
+            <label for="date">
+              <i class="fas fa-calendar" aria-hidden="true"></i> 
+              Data *
+            </label>
+            <input 
+              type="date" 
+              id="date" 
+              name="date"
+              required 
+              aria-required="true"
+              aria-describedby="date-help"
+            >
+            <small id="date-help" class="form-help">Selecione a data do agendamento</small>
+          </div>
 
-          <label><i class="fas fa-clock"></i> Horário</label>
-          <select id="time" required>
-            <option value="">Selecione um horário</option>
-            <option value="09:00">09:00</option>
-            <option value="09:30">09:30</option>
-            <option value="10:00">10:00</option>
-            <option value="10:30">10:30</option>
-            <option value="11:00">11:00</option>
-            <option value="11:30">11:30</option>
-            <option value="14:00">14:00</option>
-            <option value="14:30">14:30</option>
-            <option value="15:00">15:00</option>
-            <option value="15:30">15:30</option>
-            <option value="16:00">16:00</option>
-            <option value="16:30">16:30</option>
-            <option value="17:00">17:00</option>
-            <option value="17:30">17:30</option>
-            <option value="18:00">18:00</option>
-            <option value="18:30">18:30</option>
-          </select>
+          <div class="form-group">
+            <label for="time">
+              <i class="fas fa-clock" aria-hidden="true"></i> 
+              Horário *
+            </label>
+            <select 
+              id="time" 
+              name="time"
+              required 
+              aria-required="true"
+              aria-describedby="time-help"
+            >
+              <option value="">Selecione um horário</option>
+              <option value="09:00">09:00</option>
+              <option value="09:30">09:30</option>
+              <option value="10:00">10:00</option>
+              <option value="10:30">10:30</option>
+              <option value="11:00">11:00</option>
+              <option value="11:30">11:30</option>
+              <option value="14:00">14:00</option>
+              <option value="14:30">14:30</option>
+              <option value="15:00">15:00</option>
+              <option value="15:30">15:30</option>
+              <option value="16:00">16:00</option>
+              <option value="16:30">16:30</option>
+              <option value="17:00">17:00</option>
+              <option value="17:30">17:30</option>
+              <option value="18:00">18:00</option>
+              <option value="18:30">18:30</option>
+            </select>
+            <small id="time-help" class="form-help">Escolha o melhor horário para você</small>
+          </div>
 
-          <label><i class="fas fa-cut"></i> Serviço</label>
-          <select id="service" required>
-            <option value="">Escolha o serviço</option>
-          </select>
+          <div class="form-group">
+            <label for="service">
+              <i class="fas fa-cut" aria-hidden="true"></i> 
+              Serviço *
+            </label>
+            <select 
+              id="service" 
+              name="service"
+              required 
+              aria-required="true"
+              aria-describedby="service-help"
+            >
+              <option value="">Escolha o serviço</option>
+            </select>
+            <small id="service-help" class="form-help">Selecione o serviço desejado</small>
+          </div>
 
-          <label><i class="fas fa-user-tie"></i> Barbeiro</label>
-          <select id="barber" required>
-            <option value="">Selecione o barbeiro</option>
-          </select>
+          <div class="form-group">
+            <label for="barber">
+              <i class="fas fa-user-tie" aria-hidden="true"></i> 
+              Barbeiro *
+            </label>
+            <select 
+              id="barber" 
+              name="barber"
+              required 
+              aria-required="true"
+              aria-describedby="barber-help"
+            >
+              <option value="">Selecione o barbeiro</option>
+            </select>
+            <small id="barber-help" class="form-help">Escolha seu barbeiro preferido</small>
+          </div>
 
-          <button class="btn-submit" onclick="createAppointment()">
-            <i class="fas fa-check-circle"></i>
+          <button type="submit" class="btn-submit" aria-label="Confirmar agendamento">
+            <i class="fas fa-check-circle" aria-hidden="true"></i>
             Confirmar Agendamento
           </button>
 
-          <p id="form-message" class="form-message"></p>
-        </div>
-      </div>
+          <div id="form-message" class="form-message" role="alert" aria-live="polite"></div>
+        </form>
+      </article>
     </section>
 
-    <!-- SEÇÃO: BARBEIROS -->
-    <section id="barbers-section" class="content-section">
-      <div class="section-header">
-        <h1><i class="fas fa-users"></i> Nossa Equipe</h1>
-        <p>Conheça os profissionais do squad</p>
-      </div>
-      <div id="barbers-grid" class="barbers-grid"></div>
+    <!-- ========== SEÇÃO: BARBEIROS ========== -->
+    <section id="barbers-section" class="content-section" aria-labelledby="barbers-title">
+      <header class="section-header">
+        <h1 id="barbers-title">
+          <i class="fas fa-users" aria-hidden="true"></i> 
+          Nossa Equipe
+        </h1>
+        <p>Conheça os profissionais da Squad One</p>
+      </header>
+      <div id="barbers-grid" class="barbers-grid" role="list"></div>
     </section>
 
-    <!-- SEÇÃO: SOBRE NÓS -->
-    <section id="about-section" class="content-section">
-      <div class="section-header">
-        <h1><i class="fas fa-info-circle"></i> Sobre o BarberTime</h1>
+    <!-- ========== SEÇÃO: SOBRE NÓS ========== -->
+    <section id="about-section" class="content-section" aria-labelledby="about-title">
+      <header class="section-header">
+        <h1 id="about-title">
+          <i class="fas fa-info-circle" aria-hidden="true"></i> 
+          Sobre o BarberTime
+        </h1>
         <p>Sistema completo de agendamento para barbearias</p>
-      </div>
+      </header>
 
       <div class="about-content">
-        <div class="about-card">
-          <h3><i class="fas fa-rocket"></i> Nossa Missão</h3>
+        <article class="about-card">
+          <h3><i class="fas fa-rocket" aria-hidden="true"></i> Nossa Missão</h3>
           <p>Facilitar a gestão de barbearias através de tecnologia moderna e intuitiva, conectando profissionais e clientes de forma eficiente.</p>
-        </div>
+        </article>
 
-        <div class="about-card">
-          <h3><i class="fas fa-trophy"></i> Nossos Valores</h3>
+        <article class="about-card">
+          <h3><i class="fas fa-trophy" aria-hidden="true"></i> Nossos Valores</h3>
           <ul>
-            <li><i class="fas fa-check"></i> Inovação tecnológica</li>
-            <li><i class="fas fa-check"></i> Simplicidade e praticidade</li>
-            <li><i class="fas fa-check"></i> Suporte ao cliente</li>
-            <li><i class="fas fa-check"></i> Crescimento contínuo</li>
+            <li><i class="fas fa-check" aria-hidden="true"></i> Inovação tecnológica</li>
+            <li><i class="fas fa-check" aria-hidden="true"></i> Simplicidade e praticidade</li>
+            <li><i class="fas fa-check" aria-hidden="true"></i> Suporte ao cliente</li>
+            <li><i class="fas fa-check" aria-hidden="true"></i> Crescimento contínuo</li>
           </ul>
-        </div>
+        </article>
 
-        <div class="about-card">
-          <h3><i class="fas fa-history"></i> Nossa História</h3>
+        <article class="about-card">
+          <h3><i class="fas fa-history" aria-hidden="true"></i> Nossa História</h3>
           <p>Fundado em 2025, o BarberTime nasceu da necessidade de modernizar a gestão de barbearias. Com uma plataforma completa de agendamentos online, conquistamos a confiança de estabelecimentos e profissionais.</p>
-        </div>
+        </article>
 
-        <div class="about-card">
-          <h3><i class="fas fa-cogs"></i> Tecnologia</h3>
+        <article class="about-card">
+          <h3><i class="fas fa-cogs" aria-hidden="true"></i> Tecnologia</h3>
           <p>Desenvolvido com Node.js, Express, PostgreSQL e Prisma ORM. Interface responsiva e intuitiva para melhor experiência do usuário.</p>
-        </div>
+        </article>
 
-        <div class="about-card">
-          <h3><i class="fas fa-star"></i> Funcionalidades</h3>
+        <article class="about-card">
+          <h3><i class="fas fa-star" aria-hidden="true"></i> Funcionalidades</h3>
           <ul>
-            <li><i class="fas fa-check"></i> Agendamento online 24/7</li>
-            <li><i class="fas fa-check"></i> Gestão de serviços e preços</li>
-            <li><i class="fas fa-check"></i> Controle de horários</li>
-            <li><i class="fas fa-check"></i> Painel administrativo completo</li>
+            <li><i class="fas fa-check" aria-hidden="true"></i> Agendamento online 24/7</li>
+            <li><i class="fas fa-check" aria-hidden="true"></i> Gestão de serviços e preços</li>
+            <li><i class="fas fa-check" aria-hidden="true"></i> Controle de horários</li>
+            <li><i class="fas fa-check" aria-hidden="true"></i> Painel administrativo completo</li>
           </ul>
-        </div>
+        </article>
 
-        <div class="about-card">
-          <h3><i class="fas fa-users"></i> Para Quem</h3>
+        <article class="about-card">
+          <h3><i class="fas fa-users" aria-hidden="true"></i> Para Quem</h3>
           <ul>
-            <li><i class="fas fa-check"></i> Barbearias modernas</li>
-            <li><i class="fas fa-check"></i> Barbeiros independentes</li>
-            <li><i class="fas fa-check"></i> Clientes que valorizam praticidade</li>
+            <li><i class="fas fa-check" aria-hidden="true"></i> Barbearias modernas</li>
+            <li><i class="fas fa-check" aria-hidden="true"></i> Barbeiros independentes</li>
+            <li><i class="fas fa-check" aria-hidden="true"></i> Clientes que valorizam praticidade</li>
           </ul>
-        </div>
+        </article>
       </div>
     </section>
 
-    <!-- SEÇÃO: CONTATO -->
-    <section id="contact-section" class="content-section">
-      <div class="section-header">
-        <h1><i class="fas fa-phone"></i> Entre em Contato</h1>
+    <!-- ========== SEÇÃO: CONTATO ========== -->
+    <section id="contact-section" class="content-section" aria-labelledby="contact-title">
+      <header class="section-header">
+        <h1 id="contact-title">
+          <i class="fas fa-phone" aria-hidden="true"></i> 
+          Entre em Contato
+        </h1>
         <p>Fale com a equipe BarberTime</p>
-      </div>
+      </header>
 
       <div class="contact-content">
-        <div class="contact-card">
-          <i class="fas fa-phone"></i>
+        <article class="contact-card">
+          <i class="fas fa-phone" aria-hidden="true"></i>
           <h3>Telefone</h3>
-          <p>+55 31 7184-0575</p>
-        </div>
+          <p><a href="tel:+553171840575">+55 31 7184-0575</a></p>
+        </article>
 
-        <div class="contact-card">
-          <i class="fas fa-envelope"></i>
+        <article class="contact-card">
+          <i class="fas fa-envelope" aria-hidden="true"></i>
           <h3>Email</h3>
-          <p>contato@barbertime.com</p>
-        </div>
+          <p><a href="mailto:contato@barbertime.com">contato@barbertime.com</a></p>
+        </article>
 
-        <div class="contact-card">
-          <i class="fab fa-whatsapp"></i>
+        <article class="contact-card">
+          <i class="fab fa-whatsapp" aria-hidden="true"></i>
           <h3>WhatsApp</h3>
-          <a href="https://wa.me/5521993570463" target="_blank" class="whatsapp-link">
+          <a href="https://wa.me/5521993570463" target="_blank" rel="noopener noreferrer" class="whatsapp-link">
             Falar no WhatsApp
           </a>
-        </div>
+        </article>
 
-        <div class="contact-card">
-          <i class="fab fa-instagram"></i>
+        <article class="contact-card">
+          <i class="fab fa-instagram" aria-hidden="true"></i>
           <h3>Instagram</h3>
           <p>@barber.time</p>
-          <a href="https://www.instagram.com/barbertime.2025/" target="_blank" class="whatsapp-link" style="margin-top: 10px;">
+          <a href="https://www.instagram.com/barbertime.2025/" target="_blank" rel="noopener noreferrer" class="whatsapp-link" style="margin-top: 10px;">
             Seguir no Instagram
           </a>
-        </div>
+        </article>
 
-        <div class="contact-card">
-          <i class="fas fa-info-circle"></i>
+        <article class="contact-card">
+          <i class="fas fa-info-circle" aria-hidden="true"></i>
           <h3>Sobre o Sistema</h3>
           <p>BarberTime é uma plataforma completa de agendamento online para barbearias modernas e profissionais independentes.</p>
-        </div>
+        </article>
 
-        <div class="contact-card">
-          <i class="fas fa-code"></i>
+        <article class="contact-card">
+          <i class="fas fa-code" aria-hidden="true"></i>
           <h3>Desenvolvido por</h3>
-          <p><strong>Squad one</strong></p>
+          <p><strong>Squad One</strong></p>
           <p style="font-size: 14px; margin-top: 8px;">
             Lucas, Evely, Guilhermy, Samuel, Ingrid e Lettícia
           </p>
-        </div>
+        </article>
       </div>
     </section>
 
   </main>
 
+  <!-- Scripts -->
   <script src="js/auth.js"></script>
   <script src="js/dashboard.js"></script>
 </body>
